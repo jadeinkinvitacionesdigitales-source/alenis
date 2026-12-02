@@ -133,7 +133,7 @@
 
   <section class="puestos tarjeta ver">
     <h2>Hemos reservado para ti:</h2>
-    <p><b>2</b> Puesto(s)</p>
+    <p><b id="puestos-reservados">2</b> <span id="puestos-etiqueta">puestos</span></p>
   </section>
 
   <section class="confirmar tarjeta ver">
@@ -145,9 +145,11 @@
       <label for="asistencia">¿Podrás asistir?</label>
       <select id="asistencia">
         <option value="">Selecciona una opción</option>
-        <option>Sí, podré asistir</option>
-        <option>No podré asistir</option>
+        <option value="si">Sí, podré asistir</option>
+        <option value="no">No podré asistir</option>
       </select>
+      <label id="asistentes-etiqueta" for="asistentes" hidden>¿Cuántas personas asistirán?</label>
+      <select id="asistentes" hidden disabled></select>
       <button class="boton dorado" type="submit">CONFIRMAR POR WHATSAPP</button>
       <p id="error" role="alert" hidden>Por favor escribe tu nombre y selecciona una opción.</p>
     </form>
@@ -160,6 +162,7 @@
 
 <button id="flotante" type="button" aria-label="Música" hidden>♪</button>
 <audio id="musica" src="musica.mp3" loop preload="metadata"></audio>
-<script src="app.js?v=6"></script>
+<script src="cupos.js"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
