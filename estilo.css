@@ -1,4 +1,4 @@
-@font-face{font-family:"Alenis Script";src:url(fonts/script.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alenis Script";src:url(script.woff2) format("woff2");font-display:swap}
 :root{--oro:#e8d295;--crema:#fdf6e3;--verde:#14240f;--tinta:#394536;
   --script:"Alenis Script","Great Vibes",cursive;--serif:"Playfair Display",serif;--garamond:"Cormorant Garamond",serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -11,8 +11,8 @@ img{display:block;max-width:100%}
 /* ---------- fondo difuminado ---------- */
 .fondo{position:fixed;inset:0;overflow:hidden;z-index:-2}
 .fondo-capa{position:absolute;inset:-8%;background:center/cover;filter:blur(7px) saturate(1.15);will-change:transform,opacity}
-.fondo-capa.a{background-image:url(img/bosque.webp);animation:respira 26s ease-in-out infinite alternate}
-.fondo-capa.b{background-image:url(img/bosque-alto.webp);transform-origin:70% 20%;animation:respira 34s ease-in-out infinite alternate-reverse;opacity:0;transition:opacity 1.2s}
+.fondo-capa.a{background-image:url(bosque.webp);animation:respira 26s ease-in-out infinite alternate}
+.fondo-capa.b{background-image:url(bosque-alto.webp);transform-origin:70% 20%;animation:respira 34s ease-in-out infinite alternate-reverse;opacity:0;transition:opacity 1.2s}
 .velo{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,transparent 20%,rgba(6,16,5,.66))}
 @keyframes respira{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-2%,-2.5%)}}
 #magia{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:26}
@@ -22,7 +22,7 @@ img{display:block;max-width:100%}
 /* ---------- intro ---------- */
 #intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:#12060a;transition:opacity 1.2s,visibility 1.2s,filter 1.2s}
 #intro.fuera{opacity:0;visibility:hidden;filter:blur(18px)}
-.intro-fondo{position:absolute;inset:-6%;background:url(img/intro-poster.jpg) center/cover;filter:blur(26px) brightness(.7)}
+.intro-fondo{position:absolute;inset:-6%;background:url(intro-poster.jpg) center/cover;filter:blur(26px) brightness(.7)}
 #libro{position:relative;width:min(100%,56.25vh);height:100%;object-fit:cover}
 #abrir{position:absolute;inset:0;background:none;border:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:max(9vh,env(safe-area-inset-bottom))}
 #abrir span{font:600 1.15rem var(--garamond);letter-spacing:.22em;text-transform:uppercase;color:#fff;padding:14px 28px;border-radius:50px;border:1px solid rgba(255,255,255,.55);background:rgba(60,20,30,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:late 2s ease-in-out infinite}
@@ -72,7 +72,7 @@ h2{font:400 min(9.6vw,2.9rem)/1.3 var(--script);margin-bottom:12px}
 .cuenta b{display:block;font-size:2rem;font-weight:500;font-variant-numeric:tabular-nums}
 .cuenta small{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oro)}
 
-.pergamino{aspect-ratio:736/1234;background:url(img/pergamino.webp) center/100% 100%;padding:0;margin-top:-20px;color:var(--tinta);text-shadow:none}
+.pergamino{aspect-ratio:736/1234;background:url(pergamino.webp) center/100% 100%;padding:0;margin-top:-20px;color:var(--tinta);text-shadow:none}
 .pergamino-texto{position:absolute;inset:25% 17% 22%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
 .pergamino h2{margin:0;font-size:min(8.2vw,2.5rem)}
 .lugar{font-size:1.3rem;line-height:1.5;font-weight:600}
@@ -133,7 +133,7 @@ main>img:last-child{margin-bottom:0}
 /* ---------- página 2: foto y nombre ---------- */
 #retrato{position:fixed;inset:0;z-index:25;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;background:var(--verde);transition:opacity 1s,visibility 1s,filter 1s}
 #retrato.fuera{opacity:0;visibility:hidden;filter:blur(18px)}
-.retrato-fondo{position:fixed;inset:-8%;background:url(img/bosque.webp) center/cover;filter:blur(9px) brightness(.7)}
+.retrato-fondo{position:fixed;inset:-8%;background:url(bosque.webp) center/cover;filter:blur(9px) brightness(.7)}
 #retrato .principal{flex:none;width:min(100%,46svh);margin:0}
 #retrato .principal img{height:100%;transform:none}
 .en-retrato #retrato .principal img{animation:acerca 7s cubic-bezier(.2,.7,.2,1) both}
