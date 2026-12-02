@@ -125,12 +125,54 @@ function pintar(t) {
 }
 if (!quieto) requestAnimationFrame(pintar);
 
-/* ---- confirmación por WhatsApp ---- */
+/* ---- puestos y confirmación por WhatsApp ---- */
+const reservados = CuposAlenis.leer(location.search);
+$('#puestos-reservados').textContent = reservados;
+$('#puestos-etiqueta').textContent = reservados === 1 ? 'puesto' : 'puestos';
+
+const asistencia = $('#asistencia');
+const asistentes = $('#asistentes');
+for (let cantidad = 1; cantidad <= reservados; cantidad++) {
+  asistentes.add(new Option(String(cantidad), String(cantidad)));
+}
+asistentes.value = String(reservados);
+
+function mostrarAsistentes() {
+  const confirma = asistencia.value === 'si';
+  $('#asistentes-etiqueta').hidden = !confirma;
+  asistentes.hidden = !confirma;
+  asistentes.disabled = !confirma;
+}
+asistencia.addEventListener('change', mostrarAsistentes);
+addEventListener('pageshow', mostrarAsistentes);
+mostrarAsistentes();
+
 $('#rsvp').addEventListener('submit', e => {
   e.preventDefault();
-  const nombre = $('#nombre').value.trim(), resp = $('#asistencia').value;
-  $('#error').hidden = !!(nombre && resp);
-  if (!nombre || !resp) return;
-  const texto = `Hola, deseo confirmar mi asistencia.\n\nNombre completo: ${nombre}\nRespuesta: ${resp}`;
-  location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+  const nombre = $('#nombre').value.trim();
+  const respuesta = asistencia.value;
+  const confirma = respuesta === 'si';
+  const cantidad = CuposAlenis.validar(asistentes.value);
+  const error = $('#error');
+
+  if (!nombre || (respuesta !== 'si' && respuesta !== 'no')) {
+    error.textContent = 'Por favor escribe tu nombre y selecciona una opción.';
+    error.hidden = false;
+    return;
+  }
+  if (confirma && (cantidad === null || cantidad > reservados)) {
+    error.textContent = 'Selecciona la cantidad de personas que asistirán.';
+    error.hidden = false;
+    return;
+  }
+
+  error.hidden = true;
+  const texto = [
+    'Hola, deseo responder a la invitación de los XV de Alenis.',
+    '',
+    `Nombre completo: ${nombre}`,
+    `Respuesta: ${asistencia.selectedOptions[0].textContent}`
+  ];
+  if (confirma) texto.push(`Personas que asistirán: ${cantidad}`);
+  location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto.join('\n'))}`;
 });
