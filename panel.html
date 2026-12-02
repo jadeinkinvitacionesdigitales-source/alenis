@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel de puestos · Alenis Diaz</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px; min-height: 100svh; display: grid; place-items: center;
+    background: radial-gradient(ellipse at 50% 0%, #283a30, #101a16 70%); color: #242c25;
+    font: 1rem/1.5 system-ui, sans-serif; }
+  main { width: min(100%, 460px); padding: clamp(22px, 6vw, 34px); border-radius: 18px;
+    background: #fffaf0; border: 1px solid #d3b874; box-shadow: 0 22px 62px #0005; }
+  header p { margin: 0 0 7px; color: #526052; }
+  h1 { margin: 0 0 24px; font: 2.25rem/1.1 Georgia, serif; color: #24382b; }
+  label { display: block; margin: 16px 0 6px; font-weight: 650; }
+  input, button { width: 100%; min-height: 46px; font: inherit; border-radius: 8px; }
+  input { border: 1px solid #849184; padding: 10px 12px; background: #fff; color: #24332a; }
+  input[readonly] { background: #f1eee4; }
+  button { margin-top: 16px; border: 0; background: #263e30; color: #fffaf0; font-weight: 700; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: default; }
+  a { display: grid; place-items: center; min-height: 44px; margin-top: 4px; color: #284c36; }
+  :focus-visible { outline: 3px solid #9d6021; outline-offset: 3px; }
+  #estado { margin: 4px 0 0; min-height: 1.5em; color: #444e43; font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p>Mis XV · Alenis Diaz</p>
+    <h1>Asignar puestos</h1>
+  </header>
+  <label for="cupos">Puestos para el invitado o la familia</label>
+  <input id="cupos" type="text" inputmode="numeric" autocomplete="off" maxlength="2" aria-describedby="estado">
+  <label for="enlace">Enlace para compartir</label>
+  <input id="enlace" type="url" readonly>
+  <button id="copiar" type="button" disabled>Copiar enlace</button>
+  <a id="abrir" target="_blank" rel="noopener">Ver invitación</a>
+  <p id="estado" role="status"></p>
+</main>
+<script src="cupos.js"></script>
+<script>
+  const cupos = document.getElementById('cupos');
+  const enlace = document.getElementById('enlace');
+  const copiar = document.getElementById('copiar');
+  const abrir = document.getElementById('abrir');
+  const estado = document.getElementById('estado');
+
+  function actualizar() {
+    const cantidad = CuposAlenis.validar(cupos.value.trim());
+    copiar.disabled = cantidad === null;
+    cupos.setAttribute('aria-invalid', String(cantidad === null));
+    if (cantidad === null) {
+      enlace.value = '';
+      abrir.removeAttribute('href');
+      estado.textContent = 'Escribe un número del 1 al ' + CuposAlenis.maximo + '.';
+      return;
+    }
+    const url = new URL(CuposAlenis.url);
+    url.searchParams.set('p', cantidad);
+    enlace.value = url.href;
+    abrir.href = url.href;
+    estado.textContent = '';
+  }
+
+  cupos.value = CuposAlenis.predeterminados;
+  cupos.addEventListener('input', actualizar);
+  copiar.addEventListener('click', async () => {
+    const valor = enlace.value;
+    try {
+      await navigator.clipboard.writeText(valor);
+      if (enlace.value === valor) estado.textContent = 'Enlace copiado. Pégalo en el chat del invitado.';
+    } catch {
+      if (enlace.value !== valor) return;
+      enlace.focus();
+      enlace.select();
+      estado.textContent = 'Copia el enlace seleccionado y pégalo en WhatsApp.';
+    }
+  });
+  actualizar();
+</script>
+</body>
+</html>
