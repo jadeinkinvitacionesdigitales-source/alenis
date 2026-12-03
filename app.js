@@ -1,5 +1,5 @@
 const FECHA = new Date('2027-01-16T19:00:00-05:00'); // hora de Panamá
-const WHATSAPP = '50762322199';
+const WHATSAPP = '50762845912';
 
 const $ = s => document.querySelector(s);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
